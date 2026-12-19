@@ -74,7 +74,7 @@ Click a cell and press the shortcut you want. A website row comes first, then th
 
 Settings are saved in `~/Library/Application Support/Pedals/config.json`.
 
-Pedals logs every press to `~/Library/Logs/Pedals.log`, with the app in front and, if you've set any website rows, the site. The log stays on your Mac, and you can delete it at any time.
+If a pedal misbehaves, switch on "Log presses" in the settings. Each press is then written to `~/Library/Logs/Pedals.log` with the app in front and, if you've set any website rows, the site. The log is off by default and stays on your Mac.
 
 ## Undo
 
@@ -104,7 +104,7 @@ tccutil reset Accessibility local.pedals; tccutil reset AppleEvents local.pedals
 ```
 
 ```bash
-rm -rf ~/Applications/Pedals.app ~/Library/Application\ Support/Pedals ~/Library/Logs/Pedals.log
+rm -rf ~/Applications/Pedals.app ~/Library/Application\ Support/Pedals ~/Library/Logs/Pedals.log; defaults delete local.pedals
 ```
 
 ```bash

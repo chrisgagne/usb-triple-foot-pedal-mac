@@ -31,8 +31,12 @@ let browsers: [String: String] = [
     "com.kagi.kagimacOS": "current tab", "com.apple.Safari": "current tab", "com.google.Chrome": "active tab",
 ]
 
-/// Appends a line to ~/Library/Logs/Pedals.log, the record of what each press did.
+let logPressesKey = "logPresses"
+
+/// Appends a line to ~/Library/Logs/Pedals.log, the record of what each press did, if the user has
+/// switched the log on. It's off by default because it shows which apps and websites were in front.
 func plog(_ message: String) {
+    guard UserDefaults.standard.bool(forKey: logPressesKey) else { return }
     let url = FileManager.default.urls(for: .libraryDirectory, in: .userDomainMask)[0]
         .appendingPathComponent("Logs/Pedals.log")
     let line = "\(ISO8601DateFormatter().string(from: Date())) \(message)\n"
@@ -256,6 +260,7 @@ struct AppIcon: View {
 struct SettingsView: View {
     @ObservedObject var store = Store.shared
     @State private var loginItem = SMAppService.mainApp.status == .enabled
+    @AppStorage(logPressesKey) private var logPresses = false
     private let poll = Timer.publish(every: 2, on: .main, in: .common).autoconnect()
 
     var body: some View {
@@ -323,6 +328,7 @@ struct SettingsView: View {
                     catch { NSLog("Pedals: login item: \(error)") }
                     loginItem = SMAppService.mainApp.status == .enabled
                 }
+            Toggle("Log presses to ~/Library/Logs/Pedals.log", isOn: $logPresses)
 
             if !store.trusted {
                 HStack {
